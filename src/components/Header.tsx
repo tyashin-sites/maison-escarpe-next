@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from './Providers';
+import { useBrandLogo } from './BrandLogoContext';
 import Wordmark from './Wordmark';
 
 const NAV_LINKS = [
@@ -24,13 +25,25 @@ const NAV_LINKS = [
 export default function Header({ tone = 'light' }: { tone?: 'light' | 'dark' }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { itemCount } = useCart();
+  const logo = useBrandLogo();
+  // Over a dark hero the bar is transparent until scrolled, then paper: a kit
+  // logo replaces the wordmark there only when both variants exist.
+  const overHero = tone === 'dark' && !mobileOpen;
+  const showLogo = overHero ? logo.light && logo.dark : logo.light;
   const pathname = usePathname();
 
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-50 ${mobileOpen ? 'is-open' : ''}`} data-tone={tone}>
       <div className="container-x flex h-full items-center justify-between">
         <Link href="/" className="header-logo">
-          <Wordmark />
+          {showLogo ? (
+            <>
+              {overHero && <img src={logo.dark} alt="Maison Escarpe" className="brand-logo brand-logo-hero" />}
+              <img src={logo.light} alt="Maison Escarpe" className={`brand-logo ${overHero ? 'brand-logo-bar' : ''}`} />
+            </>
+          ) : (
+            <Wordmark />
+          )}
         </Link>
 
         <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">

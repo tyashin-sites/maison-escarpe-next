@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCategories } from './Providers';
+import { useBrandLogo } from './BrandLogoContext';
 import Wordmark from './Wordmark';
 import { getCategoryLandingHref } from '@/lib/category-routing';
 import { SITE } from '@/lib/seo';
@@ -14,13 +15,19 @@ import { SITE } from '@/lib/seo';
  */
 export default function Footer() {
   const { categories } = useCategories();
+  // Dark ground: only the kit's dark-background logo (a light one would vanish).
+  const { dark: logoUrl } = useBrandLogo();
 
   return (
     <footer className="on-dark grain bg-ink text-paper">
       <div className="container-x relative py-16 md:py-24">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <Wordmark className="text-paper" />
+            {logoUrl ? (
+              <img src={logoUrl} alt="Maison Escarpe" className="brand-logo" loading="lazy" />
+            ) : (
+              <Wordmark className="text-paper" />
+            )}
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-dark">
               A Canadian house of oil-based oud attars at forty percent concentrate. Composed in{' '}
               {SITE.city}, {SITE.region}. Shipped across Canada and the United States.
