@@ -580,6 +580,17 @@ main:focus {
   .site-header.is-scrolled .nav-link::after {
     background: hsl(var(--brass));
   }
+  .brand-logo {
+    display: block;
+    height: 2.75rem;
+    width: auto;
+    max-width: 12rem;
+    object-fit: contain;
+  }
+  .site-header:not(.is-scrolled) .brand-logo-bar,
+  .site-header.is-scrolled .brand-logo-hero {
+    display: none;
+  }
   .site-header.is-scrolled .header-logo {
     transform: scale(0.86);
   }

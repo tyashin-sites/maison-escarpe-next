@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { Bodoni_Moda, Manrope } from 'next/font/google';
 import './globals.css';
+import { BrandKitStyle } from '@/components/BrandKitStyle';
+import { BrandLogoProvider } from '@/components/BrandLogoContext';
 import { Providers } from '@/components/Providers';
 import LegalFooterBar from '@/components/LegalFooterBar';
 import { ScrollFX } from '@/components/motion/ScrollFX';
@@ -8,6 +10,7 @@ import { PointerFX } from '@/components/motion/PointerFX';
 import { HeaderFX } from '@/components/motion/HeaderFX';
 import { Cursor } from '@/components/motion/Cursor';
 import { api } from '@/lib/api';
+import { getBrandKit } from '@/lib/brand-kit';
 import { SITE, siteUrl } from '@/lib/seo';
 import type { StoreInfo, ApiCategory } from '@/lib/types';
 
@@ -81,6 +84,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     console.error('[layout] seed fetch failed:', err);
   }
 
+  const { logo } = await getBrandKit();
+
   return (
     // PERF: paint the paper ground on the very first frame (no white flash).
     <html lang="en-CA" className={`${display.variable} ${body.variable}`} style={{ backgroundColor: '#EDE6DA' }}>
@@ -91,6 +96,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="alternate" type="application/rss+xml" title="Maison Escarpe Journal" href="/blog/rss.xml" />
         <link rel="preconnect" href="https://website-api.tyashin.com" />
         <script src="/tyashin-runtime.js" defer />
+        <BrandKitStyle />
       </head>
       <body className="bg-background text-foreground antialiased overflow-x-clip" style={{ backgroundColor: '#EDE6DA' }}>
         <a href="#main" className="skip-link">
@@ -98,7 +104,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         <div className="scroll-progress" aria-hidden />
         <Providers initialStore={initialStore} initialCategories={initialCategories}>
-          {children}
+          <BrandLogoProvider logo={logo}>{children}</BrandLogoProvider>
           <LegalFooterBar />
         </Providers>
         <ScrollFX />
