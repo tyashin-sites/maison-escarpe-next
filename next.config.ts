@@ -18,8 +18,11 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
+      // Exact hosts only, never '**': with a wildcard /_next/image fetches and
+      // re-serves ANY https image from this domain (open proxy; VAPT 2026-10-27).
       { protocol: 'https' as const, hostname: 'website-api.tyashin.com' },
-      { protocol: 'https' as const, hostname: '**' },
+      { protocol: 'https' as const, hostname: '*.tyashin.com' },
+      { protocol: 'https' as const, hostname: '*.thridify.com' },
     ],
   },
   typescript: { ignoreBuildErrors: true },
